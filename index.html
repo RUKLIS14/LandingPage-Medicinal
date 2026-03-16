@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Alívio | Neurologia e Psiquiatria de Excelência</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#050505',
+                        surface: '#0a0a0a',
+                        surfaceLight: '#141414',
+                        gold: {
+                            400: '#F2D272',
+                            500: '#D4AF37', // Luxury Champagne/Gold
+                            600: '#AA8C2C',
+                        },
+                        neuro: {
+                            500: '#1A365D',
+                            900: '#0B1727',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        tightest: '-.075em',
+                        widest: '.25em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(10, 10, 10, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(20, 20, 20, 0.9) 0%, rgba(10, 10, 10, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Bento Grid specific heights */
+        .bento-tall { grid-row: span 2; }
+        .bento-wide { grid-column: span 2; }
+
+        /* Typography tweaks */
+        .text-balance { text-wrap: balance; }
+        
+        /* Marquee */
+        .marquee-container {
+            display: flex;
+            width: 200%;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        .btn-pulse {
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-background">
+
+    <!-- HEADER -->
+    <header class="fixed w-full top-0 z-50 glass border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer">
+                <span class="font-display text-2xl font-bold tracking-wider text-white">
+                    ALÍVIO<span class="text-gold-500">.</span>
+                </span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-gray-300">
+                <a href="#sobre" class="hover:text-gold-500 transition-colors">A CLÍNICA</a>
+                <a href="#especialidades" class="hover:text-gold-500 transition-colors">ESPECIALIDADES</a>
+                <a href="#diferenciais" class="hover:text-gold-500 transition-colors">DIFERENCIAIS</a>
+                <a href="#depoimentos" class="hover:text-gold-500 transition-colors">RELATOS</a>
+            </nav>
+            <a href="https://wa.me/554520312288" target="_blank" class="hidden md:inline-flex items-center justify-center px-6 py-3 border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-background transition-all duration-300 text-sm font-semibold tracking-widest uppercase">
+                Agendar Consulta
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop" alt="Abstract Neurological Art" class="w-full h-full object-cover opacity-30 mix-blend-luminosity">
+            <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_50%)]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full flex flex-col items-center text-center mt-12 md:mt-0">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8 hero-anim opacity-0">
+                <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+                <span class="text-xs font-medium tracking-[0.2em] text-gray-300 uppercase">Excelência em Neurologia e Psiquiatria</span>
+            </div>
+            
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight mb-8 text-balance text-white hero-anim opacity-0">
+                A Mente em Seu <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600 italic font-normal">Estado Mais Brilhante.</span>
+            </h1>
+            
+            <p class="max-w-2xl text-lg md:text-xl text-gray-400 font-sans leading-relaxed mb-12 text-balance hero-anim opacity-0">
+                Cuidado integral e humanizado com o Dr. Victor Moreira dos Santos. Alta precisão diagnóstica para devolver a você o controle e a qualidade de vida.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-6 hero-anim opacity-0">
+                <a href="https://wa.me/554520312288" target="_blank" class="btn-pulse bg-gold-500 text-background px-8 py-4 text-sm font-bold tracking-widest uppercase hover:bg-gold-400 transition-colors w-full sm:w-auto">
+                    Iniciar Tratamento
+                </a>
+                <div class="flex items-center gap-4 text-left">
+                    <div class="flex -space-x-3">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-background grayscale">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-background grayscale">
+                        <div class="w-10 h-10 rounded-full border-2 border-background bg-surfaceLight flex items-center justify-center text-xs font-bold">+2k</div>
+                    </div>
+                    <div>
+                        <div class="flex text-gold-500 text-xs">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">4.6/5 no Google</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE AUTHORITY -->
+    <div class="w-full border-y border-white/5 bg-surface py-6 overflow-hidden relative">
+        <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-10"></div>
+        <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-10"></div>
+        
+        <div class="marquee-container flex items-center text-gray-500 font-display italic text-2xl tracking-wide">
+            <div class="w-1/2 flex justify-around items-center px-4">
+                <span>Atendimento Humanizado</span>
+                <span class="text-gold-500/50">•</span>
+                <span>Dr. Victor Moreira dos Santos</span>
+                <span class="text-gold-500/50">•</span>
+                <span>Diagnósticos Precisos</span>
+                <span class="text-gold-500/50">•</span>
+                <span>Tratamentos Eficazes</span>
+                <span class="text-gold-500/50">•</span>
+            </div>
+            <div class="w-1/2 flex justify-around items-center px-4">
+                <span>Atendimento Humanizado</span>
+                <span class="text-gold-500/50">•</span>
+                <span>Dr. Victor Moreira dos Santos</span>
+                <span class="text-gold-500/50">•</span>
+                <span>Diagnósticos Precisos</span>
+                <span class="text-gold-500/50">•</span>
+                <span>Tratamentos Eficazes</span>
+                <span class="text-gold-500/50">•</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ESPECIALIDADES (SERVIÇOS) -->
+    <section id="especialidades" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-20 text-center reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Foco Clínico <span class="text-gold-500 italic font-normal">Especializado</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-balance">Atuamos no mapeamento rigoroso e no cuidado continuado das principais condições que afetam o sistema nervoso e a saúde mental.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gold-500 mb-6">
+                        <i class="fa-solid fa-brain text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Transtorno de Déficit de Atenção (TDAH)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Abordagem médica avançada para melhorar o foco, a organização e o rendimento diário, reduzindo a hiperatividade.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-100">
+                    <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gold-500 mb-6">
+                        <i class="fa-solid fa-puzzle-piece text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Espectro Autista (TEA)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Diagnóstico diferencial e suporte neuropsiquiátrico contínuo para qualidade de vida, autonomia e bem-estar do adulto.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-200">
+                    <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gold-500 mb-6">
+                        <i class="fa-solid fa-cloud-moon text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Depressão e Ansiedade</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Protocolos de tratamento atualizados para restabelecer o equilíbrio químico e emocional de forma segura.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="glass-card p-8 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gold-500 mb-6">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Dores de Cabeça e Enxaqueca</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Investigação neurológica profunda para identificar gatilhos e promover o alívio sustentável da dor crônica.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-100">
+                    <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gold-500 mb-6">
+                        <i class="fa-solid fa-microchip text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-semibold mb-3">Dificuldade de Memória</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Avaliação cognitiva detalhada para prevenção e tratamento de declínios intelectuais e demências precoces.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-center items-center text-center reveal delay-200 border-gold-500/20 bg-gold-500/5">
+                    <h3 class="text-2xl font-display font-semibold mb-4 text-gold-500">Agende sua avaliação</h3>
+                    <p class="text-sm text-gray-300 mb-6">Atendimentos particulares e diversos convênios.</p>
+                    <a href="https://wa.me/554520312288" class="px-6 py-3 bg-white text-background font-bold text-sm uppercase tracking-wider hover:bg-gray-200 transition-colors">Fale Conosco</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS (BENTO GRID) -->
+    <section id="diferenciais" class="py-32 bg-surfaceLight relative border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">A Arquitetura do <br><span class="text-gold-500 italic font-normal">Cuidado Premium</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 auto-rows-[250px]">
+                
+                <!-- Box 1: Wide -->
+                <div class="md:col-span-2 glass-card rounded-2xl p-8 relative overflow-hidden group reveal">
+                    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=2000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-20 transition-transform duration-700 group-hover:scale-105 mix-blend-luminosity" alt="Ambiente Médico">
+                    <div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+                    <div class="relative z-10 h-full flex flex-col justify-end">
+                        <h3 class="text-2xl font-display font-bold mb-2">Ambiente Exclusivo e Acolhedor</h3>
+                        <p class="text-gray-400 max-w-md">Localizada no coração de Marechal Cândido Rondon, a Clínica Alívio oferece um refúgio de paz para que você se sinta confortável do início ao fim.</p>
+                    </div>
+                </div>
+
+                <!-- Box 2: Tall -->
+                <div class="md:row-span-2 glass-card rounded-2xl p-8 flex flex-col items-center text-center justify-center relative overflow-hidden reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gold-500/10 to-transparent"></div>
+                    <div class="w-20 h-20 rounded-full border border-gold-500/30 flex items-center justify-center mb-6 relative z-10">
+                        <i class="fa-solid fa-stethoscope text-3xl text-gold-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold mb-4 relative z-10">Diagnósticos <br>Precisos</h3>
+                    <p class="text-gray-400 text-sm relative z-10">Empregar a ciência médica baseada em evidências é o nosso pilar central. Menos tentativas, mais assertividade terapêutica.</p>
+                </div>
+
+                <!-- Box 3: Normal -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col justify-center reveal">
+                    <h3 class="text-xl font-display font-bold mb-2">Particular e Convênios</h3>
+                    <p class="text-gray-400 text-sm">Flexibilidade para o seu momento. Aceitamos diversos planos para garantir que o melhor atendimento chegue até você.</p>
+                </div>
+
+                <!-- Box 4: Normal -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col justify-center reveal">
+                    <h3 class="text-xl font-display font-bold mb-2">Neurologia & Psiquiatria</h3>
+                    <p class="text-gray-400 text-sm">A integração perfeita das duas especialidades garante um tratamento holístico da mente e do cérebro em um só lugar.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O MÉDICO -->
+    <section id="sobre" class="py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="absolute -inset-4 bg-gold-500/10 blur-2xl rounded-full"></div>
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1000&auto=format&fit=crop" alt="Dr. Victor Moreira" class="relative z-10 w-full h-[600px] object-cover rounded-2xl border border-white/10 grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                
+                <div class="reveal">
+                    <h4 class="text-gold-500 text-sm font-bold tracking-widest uppercase mb-4">O Especialista</h4>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Dr. Victor Moreira <br><span class="italic font-normal">dos Santos</span></h2>
+                    
+                    <div class="flex items-center gap-4 mb-8 text-sm font-mono text-gray-400 border-l-2 border-gold-500 pl-4">
+                        <span>Neurologista</span>
+                        <span>•</span>
+                        <span>CRM-PR 39.939</span>
+                        <span>•</span>
+                        <span>RQE 28421</span>
+                    </div>
+
+                    <div class="space-y-6 text-gray-400 text-lg leading-relaxed mb-10">
+                        <p>A Clínica Alívio nasceu do compromisso inabalável com a saúde integral. Comandada pelo Dr. Victor Moreira, nosso centro se destaca por não tratar apenas sintomas, mas sim compreender o indivíduo em sua totalidade.</p>
+                        <p>Seja no tratamento de enxaquecas crônicas, regulação do TDAH ou no cuidado sensível de transtornos psiquiátricos, nossa abordagem une alta tecnologia diagnóstica ao toque humano indispensável para a verdadeira cura.</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <div class="flex items-center gap-4 glass px-6 py-4 rounded-xl border-white/5">
+                            <i class="fa-solid fa-phone text-gold-500"></i>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider">Ligue Agora</p>
+                                <p class="font-bold">(45) 2031-2288</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 glass px-6 py-4 rounded-xl border-white/5">
+                            <i class="fa-solid fa-location-dot text-gold-500"></i>
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider">Localização</p>
+                                <p class="font-bold text-sm">Mal. Cândido Rondon/PR</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="py-32 bg-surface relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <div class="flex justify-center text-gold-500 mb-4 text-xl">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <h2 class="font-display text-4xl font-bold mb-4">A Voz da <span class="text-gold-500 italic font-normal">Experiência</span></h2>
+                <p class="text-gray-400">Avaliação 4.6 de 5 baseada em 28 relatos reais no Google.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="glass-card p-8 rounded-2xl reveal">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-lg font-bold">D</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Derik Neske</h4>
+                            <div class="text-gold-500 text-xs flex gap-1">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed font-display italic">"… até a resolução do problema. Hoje é o neurologista da família toda. Tenho muita gratidão a ele e recomendo fortemente."</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-lg font-bold">V</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Vanessa Comin</h4>
+                            <div class="text-gold-500 text-xs flex gap-1">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed font-display italic">"Dr. Victor, excelente profissional. Me ajudou muito e ainda ajuda. Conseguiu perceber e com muita precisão no tratamento mudou minha rotina."</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="glass-card p-8 rounded-2xl reveal delay-200">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center text-lg font-bold">G</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Giorgia Pelanda</h4>
+                            <div class="text-gold-500 text-xs flex gap-1">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed font-display italic">"Excelente!! O Dr. Vitor é muito atencioso, atende muito bem minha filha há anos. Confio inteiramente na conduta dele."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gold-500/5"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center reveal">
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Pronto para retomar o controle?</h2>
+            <p class="text-gray-400 mb-10 text-lg">Agende agora sua consulta e dê o primeiro passo rumo a uma mente mais saudável e focada.</p>
+            <a href="https://wa.me/554520312288" target="_blank" class="inline-flex items-center gap-3 bg-gold-500 text-background px-8 py-4 text-sm font-bold tracking-widest uppercase hover:bg-white hover:text-background transition-colors shadow-[0_0_30px_rgba(212,175,55,0.3)]">
+                <i class="fab fa-whatsapp text-lg"></i> Agendar Via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-background border-t border-white/5 pt-16 pb-8 text-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="font-display text-2xl font-bold tracking-wider text-white mb-6 block">
+                        ALÍVIO<span class="text-gold-500">.</span>
+                    </span>
+                    <p class="text-gray-500 max-w-sm mb-6">Um centro médico dedicado ao cuidado integral da saúde mental e neurológica, priorizando sua qualidade de vida.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-gold-500 hover:border-gold-500 transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-gold-500 hover:border-gold-500 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-xs">Contatos</h4>
+                    <ul class="space-y-4 text-gray-500">
+                        <li>(45) 2031-2288</li>
+                        <li>(45) 2031-2244</li>
+                        <li>Seg a Sex: 08:00 - 18:00</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-xs">Endereço</h4>
+                    <ul class="space-y-4 text-gray-500 leading-relaxed">
+                        <li>R. 7 de Setembro, 1868</li>
+                        <li>Espigão, Mal. Cândido Rondon</li>
+                        <li>Paraná - PR, 85960-100</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-600 text-xs">
+                <p>&copy; 2026 Clínica Alívio Neuropsiquiatria. Todos os direitos reservados.</p>
+                <p class="mt-2 md:mt-0">Dr. Victor Moreira dos Santos - CRM-PR 39.939 | RQE 28421</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Header Scroll Effect
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) {
+                    header.classList.add('bg-background/90', 'shadow-lg');
+                    header.classList.remove('bg-transparent');
+                } else {
+                    header.classList.remove('bg-background/90', 'shadow-lg');
+                    header.classList.add('bg-transparent');
+                }
+            });
+
+            // Hero Animation
+            const heroTl = gsap.timeline();
+            heroTl.fromTo(".hero-anim", 
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, stagger: 0.2, ease: "power3.out", delay: 0.2 }
+            );
+
+            // Scroll Reveal Animation
+            gsap.utils.toArray('.reveal').forEach(elem => {
+                gsap.fromTo(elem, 
+                    { y: 40, opacity: 0 },
+                    {
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: "top 85%",
+                            toggleActions: "play none none reverse"
+                        },
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.8,
+                        ease: "power2.out"
+                    }
+                );
+            });
+            
+            // Bento Grid Staggered Reveal
+            gsap.fromTo("#diferenciais .glass-card", 
+                { y: 30, opacity: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: "#diferenciais",
+                        start: "top 70%",
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.15,
+                    ease: "power2.out"
+                }
+            );
+        });
+    </script>
+</body>
+</html>
